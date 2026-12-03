@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="470" viewBox="0 0 940 470" role="img" aria-label="what gives a poisoner away">
+  <defs>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3fb950"/>
+    </marker>
+    <marker id="arrr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f85149"/>
+    </marker>
+  </defs>
+  <rect width="940" height="470" fill="#0d1117"/>
+  <rect width="940" height="4" fill="#58a6ff"/>
+  <text x="24" y="44" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="22" font-weight="bold" fill="#e6edf3">the shape that gives a poisoner away</text>
+
+  <!-- left: legitimate host -->
+  <rect x="24" y="70" width="430" height="290" rx="12" fill="#161b22" stroke="#30363d"/>
+  <text x="48" y="104" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="19" font-weight="bold" fill="#3fb950">legitimate host</text>
+  <text x="48" y="130" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#8b949e">answers its own name, nothing else</text>
+
+  <text x="48" y="172" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="16" fill="#e6edf3">query: web01 ?</text>
+  <line x1="200" y1="166" x2="290" y2="166" stroke="#3fb950" stroke-width="2.5" marker-end="url(#arrg)"/>
+  <rect x="300" y="140" width="130" height="46" rx="8" fill="#0d1117" stroke="#30363d"/>
+  <text x="315" y="169" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="16" fill="#e6edf3">10.0.0.23</text>
+
+  <text x="48" y="232" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="16" fill="#e6edf3">query: mqxk7q91z ?</text>
+  <line x1="248" y1="226" x2="290" y2="226" stroke="#8b949e" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#arrg)"/>
+  <text x="306" y="222" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#8b949e">silence. not mine.</text>
+
+  <text x="48" y="278" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="16" fill="#e6edf3">query: printer02 ?</text>
+  <line x1="215" y1="272" x2="290" y2="272" stroke="#8b949e" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#arrg)"/>
+  <text x="306" y="268" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#8b949e">silence. not mine.</text>
+
+  <text x="48" y="330" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#8b949e">1 source, 1 distinct name: quiet</text>
+
+  <!-- right: poisoner -->
+  <rect x="486" y="70" width="430" height="290" rx="12" fill="#161b22" stroke="#f85149" stroke-opacity="0.55"/>
+  <text x="510" y="104" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="19" font-weight="bold" fill="#f85149">poisoner</text>
+  <text x="510" y="130" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#8b949e">answers every name, fast</text>
+
+  <text x="510" y="170" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="16" fill="#e6edf3">query: mqxk7q91z ?</text>
+  <line x1="680" y1="164" x2="762" y2="164" stroke="#f85149" stroke-width="2.5" marker-end="url(#arrr)"/>
+  <text x="510" y="206" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="16" fill="#e6edf3">query: p0bn1at81 ?</text>
+  <line x1="680" y1="200" x2="762" y2="200" stroke="#f85149" stroke-width="2.5" marker-end="url(#arrr)"/>
+  <text x="510" y="242" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="16" fill="#e6edf3">query: b1r0byxq3 ?</text>
+  <line x1="663" y1="236" x2="762" y2="236" stroke="#f85149" stroke-width="2.5" marker-end="url(#arrr)"/>
+  <text x="510" y="278" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="16" fill="#e6edf3">query: 9v5xa2cj1 ?</text>
+  <line x1="680" y1="272" x2="762" y2="272" stroke="#f85149" stroke-width="2.5" marker-end="url(#arrr)"/>
+
+  <rect x="772" y="160" width="130" height="130" rx="8" fill="#0d1117" stroke="#f85149" stroke-opacity="0.7"/>
+  <text x="787" y="218" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="16" fill="#e6edf3">10.0.0.99</text>
+  <text x="787" y="244" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="14" fill="#f85149">answers all</text>
+
+  <text x="510" y="330" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" fill="#8b949e">1 source, 4 distinct names in 10s: poison-shape</text>
+
+  <!-- footer verdict chips -->
+  <g font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="15">
+    <rect x="24" y="392" width="250" height="34" rx="17" fill="#161b22" stroke="#30363d"/>
+    <circle cx="46" cy="409" r="6" fill="#f85149"/>
+    <text x="60" y="414" fill="#e6edf3">HIGH poison-shape</text>
+
+    <rect x="286" y="392" width="250" height="34" rx="17" fill="#161b22" stroke="#30363d"/>
+    <circle cx="308" cy="409" r="6" fill="#d29922"/>
+    <text x="322" y="414" fill="#e6edf3">MEDIUM mismatch</text>
+
+    <rect x="548" y="392" width="220" height="34" rx="17" fill="#161b22" stroke="#30363d"/>
+    <circle cx="570" cy="409" r="6" fill="#3fb950"/>
+    <text x="584" y="414" fill="#e6edf3">LOW long-ttl</text>
+  </g>
+</svg>

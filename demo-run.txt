@@ -1,0 +1,42 @@
+$ python3 tests/fake_responder.py --port 55355 --claim 10.0.0.99 &
+$ tail -1 /tmp/resp.log
+listening on 127.0.0.1:55355 (answers any as 10.0.0.99, ttl 120)
+$ python3 llmnr_guard.py probe --group 127.0.0.1 --port 55355 --count 5 --wait 2
+llmnr-guard 0.1.0 probe
+target: udp 127.0.0.1:55355, 5 random-name queries, wait 2.0s
+[INFO] responder 127.0.0.1 claimed 10.0.0.99 (rtt 0.2ms, name mqs59syex66r)
+[INFO] responder 127.0.0.1 claimed 10.0.0.99 (rtt 0.2ms, name rsdpsygvtrvd)
+[INFO] responder 127.0.0.1 claimed 10.0.0.99 (rtt 0.2ms, name s8kmbjyip599)
+[INFO] responder 127.0.0.1 claimed 10.0.0.99 (rtt 0.3ms, name fnfo6bb3dlqo)
+[INFO] responder 127.0.0.1 claimed 10.0.0.99 (rtt 0.3ms, name 5kbt3slj8wof)
+[HIGH] llmnr exposure: 1 host(s) answered random-name queries
+[INFO] verdict: a host that answers a name nobody owns is a poisoner or wildcard responder; check what 127.0.0.1 is
+[INFO] summary: queries=5 answers=5 responders=1
+exit=1
+$ python3 llmnr_guard.py detect --bind-ip 127.0.0.1 --port 55357 --distinct-threshold 4 --max-seconds 3 --out watch.jsonl &
+$ python3 tests/fake_responder.py --push 127.0.0.1:55357 --burst 4 --interval 100 --claim 10.0.0.99 --ttl 300 &  # killed after the burst
+pushing 4-name answer bursts to 127.0.0.1:55357 every 100.0s (claims 10.0.0.99, ttl 300)
+pushed answer: jevxshvfetcw -> 10.0.0.99
+pushed answer: p0bn1at81pq2 -> 10.0.0.99
+pushed answer: b1r0byxq34eo -> 10.0.0.99
+pushed answer: 9v5xa2cj1bhp -> 10.0.0.99
+$ wait
+llmnr-guard 0.1.0 detect
+listening udp/127.0.0.1:55357 (group 224.0.0.252)
+[INFO] a llmnr jevxshvfetcw (A) -> 10.0.0.99 from 127.0.0.1 ttl 300
+[MEDIUM] mismatch: claims jevxshvfetcw is at 10.0.0.99 but the answer came from 127.0.0.1
+[LOW] long-ttl: jevxshvfetcw answered with ttl 300s (ceiling 120s)
+[INFO] a llmnr p0bn1at81pq2 (A) -> 10.0.0.99 from 127.0.0.1 ttl 300
+[LOW] long-ttl: p0bn1at81pq2 answered with ttl 300s (ceiling 120s)
+[INFO] a llmnr b1r0byxq34eo (A) -> 10.0.0.99 from 127.0.0.1 ttl 300
+[LOW] long-ttl: b1r0byxq34eo answered with ttl 300s (ceiling 120s)
+[INFO] a llmnr 9v5xa2cj1bhp (A) -> 10.0.0.99 from 127.0.0.1 ttl 300
+[HIGH] poison-shape: answered 4 distinct names within a 10s window (threshold 4). A legitimate host answers only its own name.
+[LOW] long-ttl: 9v5xa2cj1bhp answered with ttl 300s (ceiling 120s)
+[INFO] summary: detect queries=0 answers=4 alerts=6 malformed=0 (ran 3.1s)
+exit=1
+$ python3 llmnr_guard.py capture --bind-ip 127.0.0.1 --port 55358 --max-seconds 2 --out cap.jsonl &
+$ python3 tests/fake_responder.py --push 127.0.0.1:55358 --burst 2 --interval 100 --claim 10.0.0.99 &  # killed after the burst
+(capture prints the same event lines; the value is the file)
+$ head -1 cap.jsonl | cut -c1-150
+{"kind": "answer", "proto": "llmnr", "name": "mjj7v6n8u15m", "qtype": 1, "source": "127.0.0.1", "claimed": ["10.0.0.99"], "ttl": 120, "ts": 1796340674

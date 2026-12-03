@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="400" viewBox="0 0 940 400" role="img" aria-label="the three modes of llmnr-guard">
+  <defs>
+    <marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#58a6ff"/>
+    </marker>
+  </defs>
+  <rect width="940" height="400" fill="#0d1117"/>
+  <rect width="940" height="4" fill="#58a6ff"/>
+
+  <!-- segment bar -->
+  <rect x="24" y="34" width="892" height="64" rx="10" fill="#161b22" stroke="#30363d"/>
+  <text x="48" y="62" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="18" font-weight="bold" fill="#e6edf3">your segment</text>
+  <text x="48" y="86" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="14" fill="#8b949e">LLMNR udp/5355 multicast 224.0.0.252 &#183; NBT-NS udp/137 broadcast</text>
+  <circle cx="856" cy="66" r="8" fill="#3fb950"/>
+  <path d="M 836 46 A 28 28 0 0 1 876 46" fill="none" stroke="#3fb950" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 826 36 A 42 42 0 0 1 886 36" fill="none" stroke="#3fb950" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- arrows down to three modes -->
+  <line x1="180" y1="98" x2="180" y2="140" stroke="#58a6ff" stroke-width="2.5" marker-end="url(#arrb)"/>
+  <line x1="470" y1="98" x2="470" y2="140" stroke="#58a6ff" stroke-width="2.5" marker-end="url(#arrb)"/>
+  <line x1="760" y1="98" x2="760" y2="140" stroke="#58a6ff" stroke-width="2.5" marker-end="url(#arrb)"/>
+
+  <g font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace">
+    <!-- probe -->
+    <rect x="24" y="150" width="280" height="180" rx="12" fill="#161b22" stroke="#30363d"/>
+    <text x="48" y="184" font-size="22" font-weight="bold" fill="#58a6ff">probe</text>
+    <text x="48" y="212" font-size="14" fill="#e6edf3">sends made-up names,</text>
+    <text x="48" y="232" font-size="14" fill="#e6edf3">reports who answers</text>
+    <rect x="48" y="256" width="150" height="30" rx="15" fill="#0d1117" stroke="#3fb950"/>
+    <text x="62" y="276" font-size="13" fill="#3fb950">no privileges</text>
+    <text x="48" y="314" font-size="14" fill="#8b949e">exit 1 = finding</text>
+
+    <!-- detect -->
+    <rect x="330" y="150" width="280" height="180" rx="12" fill="#161b22" stroke="#30363d"/>
+    <text x="354" y="184" font-size="22" font-weight="bold" fill="#f85149">detect</text>
+    <text x="354" y="212" font-size="14" fill="#e6edf3">passive listener, flags</text>
+    <text x="354" y="232" font-size="14" fill="#e6edf3">poison-shaped answers</text>
+    <rect x="354" y="256" width="212" height="30" rx="15" fill="#0d1117" stroke="#d29922"/>
+    <text x="368" y="276" font-size="13" fill="#d29922">root on udp/5355</text>
+    <text x="354" y="314" font-size="14" fill="#8b949e">alerts: shape, conflict,</text>
+    <text x="354" y="332" font-size="14" fill="#8b949e">mismatch, long-ttl</text>
+
+    <!-- capture -->
+    <rect x="636" y="150" width="280" height="180" rx="12" fill="#161b22" stroke="#30363d"/>
+    <text x="660" y="184" font-size="22" font-weight="bold" fill="#3fb950">capture</text>
+    <text x="660" y="212" font-size="14" fill="#e6edf3">records every packet</text>
+    <text x="660" y="232" font-size="14" fill="#e6edf3">as JSONL for lab work</text>
+    <rect x="660" y="256" width="160" height="30" rx="15" fill="#0d1117" stroke="#58a6ff"/>
+    <text x="674" y="276" font-size="13" fill="#58a6ff">--out file.jsonl</text>
+    <text x="660" y="314" font-size="14" fill="#8b949e">sits next to Responder</text>
+    <text x="660" y="332" font-size="14" fill="#8b949e">or Inveigh runs</text>
+  </g>
+
+  <text x="24" y="372" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="14" fill="#8b949e">all modes: --json for machine-readable output &#183; malformed packets are counted, never crash the listener</text>
+</svg>

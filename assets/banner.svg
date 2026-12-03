@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240" role="img" aria-label="llmnr-guard banner">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#58a6ff"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="240" fill="#0d1117"/>
+  <rect width="1280" height="4" fill="#58a6ff"/>
+
+  <!-- shield mark with broadcast motif -->
+  <path d="M 115 44 L 186 74 L 186 132 C 186 178 151 202 115 212 C 79 202 44 178 44 132 L 44 74 Z"
+        fill="#161b22" stroke="#58a6ff" stroke-width="3"/>
+  <circle cx="115" cy="150" r="9" fill="#f85149"/>
+  <path d="M 88 122 A 38 38 0 0 1 142 122" fill="none" stroke="#3fb950" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 72 102 A 58 58 0 0 1 158 102" fill="none" stroke="#3fb950" stroke-width="5" stroke-linecap="round" opacity="0.75"/>
+  <path d="M 57 82 A 78 78 0 0 1 173 82" fill="none" stroke="#3fb950" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- wordmark -->
+  <text x="230" y="104" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="56" font-weight="bold" fill="#e6edf3">llmnr-guard</text>
+  <text x="232" y="146" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="24" fill="#8b949e">LLMNR / NBT-NS poisoning watchdog</text>
+  <text x="232" y="184" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="20" fill="#58a6ff">probe &#183; detect &#183; capture</text>
+
+  <!-- alert chip cluster -->
+  <g font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, monospace" font-size="17">
+    <rect x="1005" y="52" width="228" height="38" rx="19" fill="#161b22" stroke="#30363d"/>
+    <circle cx="1029" cy="71" r="6" fill="#f85149"/>
+    <text x="1045" y="77" fill="#e6edf3">poison-shape</text>
+
+    <rect x="1005" y="102" width="228" height="38" rx="19" fill="#161b22" stroke="#30363d"/>
+    <circle cx="1029" cy="121" r="6" fill="#d29922"/>
+    <text x="1045" y="127" fill="#e6edf3">conflict</text>
+
+    <rect x="1005" y="152" width="228" height="38" rx="19" fill="#161b22" stroke="#30363d"/>
+    <circle cx="1029" cy="171" r="6" fill="#3fb950"/>
+    <text x="1045" y="177" fill="#e6edf3">long-ttl</text>
+  </g>
+</svg>
